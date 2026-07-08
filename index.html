@@ -1,914 +1,814 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hashgraph Venture Capital</title>
-  <meta name="description" content="Early-stage Web3, DeFi, and distributed ledger technology investments.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hashgraph Venture Capital</title>
+<meta name="description" content="Hashgraph VC — Investing in the decentralized future.">
 
-/* ====== RESET ====== */
+<!-- Lenis smooth scroll -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<!-- Three.js importmap (jsDelivr — reliable, not esm.sh) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.176.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.176.0/examples/jsm/"
+  }
+}
+</script>
+
+<style>
+/* ── FONTS (hotlink từ nguồn gốc) ── */
+@font-face {
+  font-family: 'HashgraphWeb';
+  src: url('https://hashgraphvc.com/fonts/Hashgraph-Title.woff2') format('woff2');
+  font-weight: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'NeueMontrealWeb';
+  src: url('https://hashgraphvc.com/fonts/PPNeueMontreal-SemiBold.woff2') format('woff2');
+  font-weight: 600; font-display: swap;
+}
+@font-face {
+  font-family: 'ParaboleWeb';
+  src: url('https://hashgraphvc.com/fonts/Parabole-BoldText.woff2') format('woff2');
+  font-weight: 700; font-display: swap;
+}
+
+/* ── TOKENS ── */
+:root {
+  --size: 390;
+  --bg: #000209;
+  --fg: #eeeeee;
+  --muted: #b7c6d4;
+  --accent: #9bb8e1;
+  --border: rgba(155,184,225,.15);
+  --gutter: 2.8rem;
+  --radius: 1.2rem;
+}
+@media (min-width: 1024px) {
+  :root { --size: 1440; --gutter: 6.4rem; }
+}
+
+/* ── FLUID TYPOGRAPHY (tái tạo chính xác từ gốc) ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overflow-x: hidden; }
+html { font-size: 62.5%; scroll-behavior: auto; }
+@media (min-width: 1024px) {
+  html { font-size: calc(1000vw / var(--size)); }
+}
+
 body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background: #000;
-  color: #fff;
-  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: ParaboleWeb, Arial, sans-serif;
+  font-size: 1.6rem;
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4 {
+  font-family: HashgraphWeb, serif;
+  line-height: 1.1;
+  font-weight: normal;
 }
 a { color: inherit; text-decoration: none; }
-button { cursor: pointer; font-family: inherit; }
+img { display: block; max-width: 100%; }
+ul, ol { list-style: none; }
 
-/* ====== DESIGN TOKENS ====== */
-:root {
-  --bg:        #000000;
-  --surface:   #0b0b0f;
-  --surface2:  #101016;
-  --border:    rgba(255,255,255,0.07);
-  --border-h:  rgba(124,77,221,0.45);
-  --text:      #ffffff;
-  --muted:     #686878;
-  --muted2:    #9898a8;
-  --accent:    #7c4ddd;
-  --accent2:   #3b82f6;
-  --grad:      linear-gradient(135deg, #7c4ddd 0%, #3b82f6 100%);
-  --grad-text: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
-  --radius:    14px;
-  --nav-h:     68px;
-  --ease:      cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* ====== LOADER ====== */
-#loader {
-  position: fixed; inset: 0; z-index: 9999;
-  background: #000;
-  display: flex; align-items: center; justify-content: center;
-  flex-direction: column;
-  transition: opacity 0.9s var(--ease), visibility 0.9s;
-}
-#loader.out { opacity: 0; visibility: hidden; pointer-events: none; }
-.ldr-brand {
-  font-size: 11px; font-weight: 700;
-  letter-spacing: 0.35em; text-transform: uppercase;
-  color: rgba(255,255,255,0.12);
-  margin-bottom: 52px;
-}
-.ldr-ring {
-  width: 44px; height: 44px;
-  border: 1.5px solid rgba(255,255,255,0.06);
-  border-top-color: var(--accent);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 40px;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-.ldr-bar-wrap {
-  width: 180px; height: 1px;
-  background: rgba(255,255,255,0.07);
-  border-radius: 1px; overflow: hidden;
-  margin-bottom: 16px;
-}
-.ldr-bar-fill {
-  height: 100%; width: 0%;
-  background: var(--grad);
-  transition: width 0.2s linear;
-}
-.ldr-pct {
-  font-size: 11px; color: var(--muted);
-  letter-spacing: 0.12em;
-}
-
-/* ====== CANVAS (fixed behind all content) ====== */
-#webgl {
-  position: fixed; top: 0; left: 0;
+/* ── CANVAS BG (fixed, behind everything) ── */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
   width: 100%; height: 100%;
-  z-index: 0;           /* behind HTML z-index:10+ */
-  display: block;
+  z-index: 0;
   pointer-events: none;
 }
 
-/* ====== CURSOR ====== */
-#cursor {
-  position: fixed; top: 0; left: 0;
-  z-index: 9998; pointer-events: none;
-  mix-blend-mode: difference;
-  will-change: transform;
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 2rem;
+  transition: opacity .6s ease;
 }
-.cursor-ring {
-  width: 34px; height: 34px;
-  border: 1px solid rgba(255,255,255,0.55);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width .3s var(--ease), height .3s var(--ease),
-              border-color .3s, opacity .3s;
+#loader.hide { opacity: 0; pointer-events: none; }
+.loader-logo {
+  font-family: HashgraphWeb, serif;
+  font-size: 2.4rem; letter-spacing: .2em; color: var(--accent);
 }
-#cursor.hov .cursor-ring {
-  width: 54px; height: 54px;
-  border-color: var(--accent); opacity: .75;
+.loader-bar {
+  width: 12rem; height: 1px;
+  background: var(--border);
+  position: relative; overflow: hidden;
 }
-@media (hover:none),(pointer:coarse) { #cursor { display:none; } }
+.loader-bar::after {
+  content: '';
+  position: absolute; left: -100%; top: 0;
+  height: 100%; width: 100%;
+  background: var(--accent);
+  animation: loadbar 1.6s ease forwards;
+}
+@keyframes loadbar { to { left: 0; } }
 
-/* ====== NAV ====== */
-#nav {
+/* ── LAYOUT ── */
+.site-wrap { position: relative; z-index: 1; }
+section { min-height: 100svh; padding: 12rem var(--gutter) 8rem; }
+.container { max-width: 140rem; margin: 0 auto; }
+
+/* ── NAV ── */
+nav {
   position: fixed; top: 0; left: 0; right: 0;
-  z-index: 500; height: var(--nav-h);
+  z-index: 100;
+  padding: 2.4rem var(--gutter);
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 clamp(20px, 5.5vw, 60px);
-  background: rgba(0,0,0,0.52);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border-bottom: 1px solid var(--border);
 }
-.nav-brand {
-  font-size: 10.5px; font-weight: 700;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: rgba(255,255,255,.85); white-space: nowrap; flex-shrink: 0;
-}
-.nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
-.nav-links a {
-  font-size: 13px; color: var(--muted2); letter-spacing: .02em;
-  position: relative; transition: color .25s;
-}
-.nav-links a::after {
-  content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
-  height: 1px; background: var(--accent);
-  transform: scaleX(0); transform-origin: left;
-  transition: transform .3s var(--ease);
-}
-.nav-links a:hover { color: var(--text); }
-.nav-links a:hover::after { transform: scaleX(1); }
-.nav-burger {
-  display: none; background: none;
-  border: 1px solid var(--border); color: var(--text);
-  padding: 7px 10px; border-radius: 8px;
-  font-size: 16px; line-height: 1;
-  transition: border-color .2s;
-}
-.nav-burger:hover { border-color: rgba(255,255,255,.2); }
-
-/* ====== MOBILE MENU ====== */
-#mob-menu {
-  position: fixed; top: var(--nav-h); left: 0; right: 0;
-  z-index: 499;
-  background: rgba(0,0,0,.96);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--border);
-  padding: 16px clamp(20px, 5.5vw, 60px);
-  display: flex; flex-direction: column; gap: 2px;
-  transform: translateY(-110%);
-  transition: transform .4s var(--ease);
-}
-#mob-menu.open { transform: translateY(0); }
-#mob-menu a {
-  font-size: 15px; color: var(--muted2);
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-  transition: color .2s;
-}
-#mob-menu a:last-child { border-bottom: none; }
-#mob-menu a:hover { color: var(--text); }
-
-/* ====== SECTIONS ====== */
-.section {
-  position: relative; z-index: 10;
-  min-height: 100vh;
-  display: flex; align-items: center;
-  padding: calc(var(--nav-h) + 64px) clamp(24px, 7vw, 120px) 80px;
-}
-.container { width: 100%; max-width: 1100px; }
-
-/* ====== TYPOGRAPHY ====== */
-.overline {
-  display: block; font-size: 10.5px; font-weight: 600;
-  letter-spacing: .28em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 18px;
-}
-h1 {
-  font-size: clamp(2.7rem, 5.5vw, 5rem);
-  font-weight: 900; line-height: 1.05;
-  letter-spacing: -.03em; margin-bottom: 24px; max-width: 760px;
-}
-.grad-word {
-  background: var(--grad-text);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text; font-style: italic;
-}
-h2 {
-  font-size: clamp(1.9rem, 3.5vw, 3.2rem);
-  font-weight: 800; line-height: 1.1;
-  letter-spacing: -.025em; margin-bottom: 18px;
-}
-.sec-sub {
-  font-size: clamp(.95rem, 1.4vw, 1.1rem);
-  color: var(--muted2); max-width: 520px;
-  margin-bottom: 52px; line-height: 1.78; font-weight: 400;
-}
-
-/* ====== HERO ====== */
-.hero-label {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-size: 11px; font-weight: 500;
-  letter-spacing: .2em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 30px;
-}
-.hero-label::before {
-  content: ''; width: 18px; height: 1px;
-  background: var(--muted); flex-shrink: 0;
-}
-.hero-desc {
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  color: var(--muted2); max-width: 530px;
-  margin-bottom: 44px; line-height: 1.8; font-weight: 300;
-}
-.btn-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-.btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 30px; border-radius: 99px;
-  font-size: 13.5px; font-weight: 600; letter-spacing: .02em;
-  transition: all .3s var(--ease); border: none;
-  cursor: pointer; white-space: nowrap;
-}
-.btn-primary {
-  background: var(--grad); color: #fff;
-  box-shadow: 0 0 36px rgba(124,77,221,.28);
-}
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 40px rgba(124,77,221,.5);
-}
-.btn-ghost {
-  background: transparent; color: var(--muted2);
-  border: 1px solid rgba(255,255,255,.1);
-}
-.btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,.22); }
-
-/* ====== INVESTORS ====== */
-.inv-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(155px,1fr));
-  gap: 14px;
-}
-.inv-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 28px 16px;
-  text-align: center; font-size: 12px; font-weight: 600;
-  color: var(--muted); letter-spacing: .06em;
-  text-transform: uppercase; line-height: 1.55;
-  transition: all .3s var(--ease);
-}
-.inv-card:hover {
-  border-color: rgba(255,255,255,.13); color: var(--muted2);
-  background: var(--surface2);
-}
-
-/* ====== PORTFOLIO CARDS ====== */
-.port-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px,1fr));
-  gap: 18px;
-}
-.port-card {
-  position: relative;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 32px;
-  cursor: pointer; overflow: hidden;
-  transition: border-color .35s var(--ease), transform .35s var(--ease), box-shadow .35s var(--ease);
-}
-.port-card::after {
-  content: ''; position: absolute; inset: 0;
-  background: var(--grad); opacity: 0;
-  transition: opacity .35s; pointer-events: none;
-  border-radius: var(--radius);
-}
-.port-card:hover {
-  border-color: var(--border-h);
-  transform: translateY(-5px);
-  box-shadow: 0 20px 60px rgba(124,77,221,.17);
-}
-.port-card:hover::after { opacity: .05; }
-.port-icon {
-  width: 52px; height: 52px; border-radius: 13px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 18px; font-weight: 900; color: #fff;
-  margin-bottom: 20px; position: relative; z-index: 1;
-}
-.port-name  { font-size: 19px; font-weight: 700; margin-bottom: 4px; position: relative; z-index: 1; }
-.port-cat   { font-size: 10.5px; font-weight: 500; text-transform: uppercase; letter-spacing: .18em; color: var(--muted); margin-bottom: 16px; position: relative; z-index: 1; }
-.port-desc  { font-size: 13.5px; color: var(--muted2); line-height: 1.7; margin-bottom: 20px; position: relative; z-index: 1; }
-.port-tags  { display: flex; flex-wrap: wrap; gap: 7px; position: relative; z-index: 1; }
-.port-tag   { font-size: 10.5px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); font-weight: 500; }
-
-/* ====== TEAM CARDS ====== */
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px,1fr));
-  gap: 16px;
-}
-.team-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 28px 20px 24px;
-  cursor: pointer; text-align: center;
-  transition: all .3s var(--ease);
-}
-.team-card:hover {
-  border-color: var(--border-h); transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(124,77,221,.16);
-}
-.team-avatar {
-  width: 66px; height: 66px; border-radius: 50%;
-  background: var(--grad);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 19px; font-weight: 700; color: #fff;
-  margin: 0 auto 16px;
-}
-.team-name  { font-size: 15px; font-weight: 700; margin-bottom: 5px; line-height: 1.3; }
-.team-role  { font-size: 11.5px; color: var(--muted); letter-spacing: .04em; }
-
-/* ====== FOOTER SECTION ====== */
-#sec-ftr { border-top: 1px solid var(--border); }
-.footer-body { max-width: 620px; }
-.footer-body h2 { font-size: clamp(2.4rem,4.5vw,4rem); margin-bottom: 20px; line-height: 1.05; }
-.footer-body > p {
-  font-size: 1.05rem; color: var(--muted2);
-  margin-bottom: 40px; line-height: 1.75; max-width: 440px;
-}
-.footer-bottom {
-  display: flex; justify-content: space-between;
-  align-items: center; flex-wrap: wrap; gap: 16px;
-  margin-top: 80px; padding-top: 28px;
-  border-top: 1px solid var(--border);
-  font-size: 12.5px; color: var(--muted);
-}
-.footer-links { display: flex; gap: 20px; }
-.footer-links a:hover { color: var(--text); transition: color .2s; }
-
-/* ====== OVERLAY ====== */
-#overlay {
-  position: fixed; inset: 0; z-index: 800;
-  display: flex; justify-content: flex-end; align-items: stretch;
-  visibility: hidden; pointer-events: none;
-}
-#overlay.open { visibility: visible; pointer-events: all; }
-.ov-back {
+nav::before {
+  content: '';
   position: absolute; inset: 0;
-  background: rgba(0,0,0,.72);
-  backdrop-filter: blur(8px);
-  opacity: 0; transition: opacity .4s var(--ease);
+  background: linear-gradient(to bottom, rgba(0,2,9,.85) 0%, transparent 100%);
+  pointer-events: none;
 }
-#overlay.open .ov-back { opacity: 1; }
-.ov-panel {
-  position: relative; z-index: 1;
-  width: min(540px,100vw);
-  background: #0c0c13;
-  border-left: 1px solid var(--border);
-  overflow-y: auto;
-  transform: translateX(100%);
-  transition: transform .45s var(--ease);
-  padding: 56px 40px 80px;
+.nav-logo {
+  font-family: HashgraphWeb, serif;
+  font-size: 2rem; letter-spacing: .05em;
+  position: relative;
 }
-#overlay.open .ov-panel { transform: translateX(0); }
-.ov-close {
-  position: absolute; top: 18px; right: 18px;
-  width: 36px; height: 36px; border-radius: 9px;
-  background: rgba(255,255,255,.05); border: 1px solid var(--border);
-  color: var(--muted2); font-size: 20px; line-height: 1;
+.nav-links { display: flex; gap: 3.2rem; position: relative; }
+.nav-links a {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.3rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); transition: color .3s;
+}
+.nav-links a:hover { color: var(--fg); }
+.nav-cta {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.3rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: 1rem 2.2rem;
+  border: 1px solid var(--border); border-radius: 10rem;
+  transition: border-color .3s, color .3s;
+  position: relative;
+}
+.nav-cta:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  display: inline-block;
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.3rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: 1.4rem 3.2rem;
+  background: var(--accent); color: var(--bg);
+  border-radius: 10rem; transition: opacity .3s;
+}
+.btn-primary:hover { opacity: .85; }
+.btn-outline {
+  display: inline-block;
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.3rem; letter-spacing: .08em; text-transform: uppercase;
+  padding: 1.4rem 3.2rem;
+  border: 1px solid var(--border); border-radius: 10rem;
+  transition: border-color .3s;
+}
+.btn-outline:hover { border-color: var(--accent); }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.1rem; letter-spacing: .25em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 5.6rem;
+}
+
+/* ── HERO ── */
+#sec-hero { display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 10rem; }
+.hero-eyebrow {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.2rem; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 2.4rem;
+}
+.hero-h1 { font-size: clamp(4.8rem, 8vw, 11.2rem); letter-spacing: -.02em; max-width: 80rem; margin-bottom: 3.2rem; }
+.hero-sub { font-size: 1.8rem; color: var(--muted); max-width: 48rem; line-height: 1.7; margin-bottom: 4.8rem; }
+.hero-actions { display: flex; gap: 1.6rem; flex-wrap: wrap; }
+
+/* ── THESIS ── */
+#sec-thesis { display: flex; flex-direction: column; justify-content: center; }
+.thesis-grid { display: grid; grid-template-columns: 1fr; gap: 4rem; }
+@media (min-width: 768px) { .thesis-grid { grid-template-columns: repeat(3,1fr); gap: 4rem 6rem; } }
+.thesis-card { border-top: 1px solid var(--border); padding-top: 3.2rem; }
+.thesis-num {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.1rem; letter-spacing: .2em; color: var(--accent); margin-bottom: 1.6rem;
+}
+.thesis-card h3 { font-size: 2.8rem; margin-bottom: 1.6rem; }
+.thesis-card p { font-size: 1.5rem; color: var(--muted); line-height: 1.7; }
+
+/* ── INVESTORS ── */
+#sec-inv { display: flex; flex-direction: column; justify-content: center; }
+.inv-header { max-width: 72rem; margin-bottom: 6.4rem; }
+.inv-header h2 { font-size: clamp(3.6rem, 5vw, 7.2rem); margin-bottom: 2.4rem; }
+.inv-header p { font-size: 1.7rem; color: var(--muted); line-height: 1.7; }
+.inv-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 2.4rem; }
+@media (min-width: 768px) { .inv-stats { grid-template-columns: repeat(4,1fr); } }
+.stat-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 3.2rem 2.4rem;
+}
+.stat-value {
+  font-family: HashgraphWeb, serif; font-size: 4.8rem;
+  line-height: 1; margin-bottom: 1rem;
+}
+.stat-label {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ── PORTFOLIO ── */
+#sec-port { display: flex; flex-direction: column; justify-content: center; }
+.port-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6.4rem; flex-wrap: wrap; gap: 2.4rem; }
+.port-header h2 { font-size: clamp(3.6rem, 5vw, 7.2rem); }
+.port-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+@media (min-width: 768px) { .port-grid { grid-template-columns: repeat(2,1fr); } }
+.port-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 4rem 3.2rem;
+  display: flex; flex-direction: column; gap: 2.4rem;
+  position: relative; overflow: hidden;
+  transition: border-color .3s;
+}
+.port-card:hover { border-color: var(--card-color, var(--accent)); }
+.port-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--card-color, var(--accent)); opacity: .7;
+}
+.port-name { font-family: HashgraphWeb, serif; font-size: 3.6rem; color: var(--card-color, var(--fg)); }
+.port-tag {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.1rem; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--border);
+  padding: .5rem 1.2rem; border-radius: 10rem; display: inline-block; width: fit-content;
+}
+.port-desc { font-size: 1.5rem; color: var(--muted); line-height: 1.7; flex: 1; }
+.port-link {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--card-color, var(--accent));
+  display: flex; align-items: center; gap: .8rem;
+  transition: gap .3s;
+}
+.port-link:hover { gap: 1.4rem; }
+
+/* ── TEAM ── */
+#sec-team { display: flex; flex-direction: column; justify-content: center; }
+.team-header { max-width: 64rem; margin-bottom: 6.4rem; }
+.team-header h2 { font-size: clamp(3.6rem, 5vw, 7.2rem); }
+.team-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; }
+@media (min-width: 768px) { .team-grid { grid-template-columns: repeat(3,1fr); } }
+@media (min-width: 1200px) { .team-grid { grid-template-columns: repeat(4,1fr); } }
+.team-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 3.2rem 2.4rem;
+  transition: border-color .3s;
+}
+.team-card:hover { border-color: var(--accent); }
+.team-avatar {
+  width: 6.4rem; height: 6.4rem; border-radius: 50%;
+  background: rgba(155,184,225,.08);
+  border: 1px solid var(--border);
   display: flex; align-items: center; justify-content: center;
-  transition: all .2s;
+  font-family: HashgraphWeb, serif; font-size: 2rem; color: var(--accent);
+  margin-bottom: 2rem;
 }
-.ov-close:hover { background: rgba(255,255,255,.1); color: var(--text); }
-.ov-icon {
-  width: 60px; height: 60px; border-radius: 15px;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 22px; font-weight: 900; color: #fff;
-  margin-bottom: 24px;
-}
-.ov-avt {
-  width: 68px; height: 68px; border-radius: 50%;
-  background: var(--grad);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 24px; font-weight: 700; color: #fff;
-  margin-bottom: 24px;
-}
-.ov-name  { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin-bottom: 6px; }
-.ov-sub   { font-size: 11px; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); margin-bottom: 28px; }
-.ov-tags  { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.ov-tag   { font-size: 11.5px; padding: 5px 13px; border-radius: 99px; border: 1px solid rgba(124,77,221,.35); color: #a78bfa; font-weight: 500; }
-.ov-text  { font-size: 15px; color: var(--muted2); line-height: 1.85; margin-bottom: 32px; }
-.ov-link  { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--accent); border-bottom: 1px solid rgba(124,77,221,.3); padding-bottom: 2px; transition: color .2s, border-color .2s; }
-.ov-link:hover { color: #c4b5fd; border-color: #c4b5fd; }
-
-/* ====== SCROLL REVEAL ====== */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .85s var(--ease), transform .85s var(--ease); }
-.reveal.in { opacity: 1; transform: none; }
-
-/* ====== SCROLLBAR ====== */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.2); }
-
-/* ====== RESPONSIVE ====== */
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-  .nav-burger { display: flex; align-items: center; }
-  .section { padding: calc(var(--nav-h) + 40px) 20px 60px; }
-  h1 { font-size: 2.4rem; }
-  h2 { font-size: 1.9rem; }
-  .port-grid, .team-grid, .inv-grid { grid-template-columns: 1fr; }
-  .ov-panel { padding: 48px 22px 60px; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 420px) {
-  .nav-brand { font-size: 9px; letter-spacing: .12em; }
-  h1 { font-size: 2rem; }
+.team-name { font-family: HashgraphWeb, serif; font-size: 2rem; margin-bottom: .8rem; }
+.team-role {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
 }
 
-  </style>
+/* ── FOOTER ── */
+#sec-ftr { min-height: 80svh; display: flex; flex-direction: column; justify-content: center; }
+.ftr-main { border-top: 1px solid var(--border); padding-top: 8rem; margin-bottom: 4rem; }
+.ftr-cta { font-size: clamp(3.6rem, 5vw, 8rem); max-width: 80rem; margin-bottom: 4.8rem; }
+.ftr-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 2.4rem;
+  padding-top: 4.8rem; border-top: 1px solid var(--border); margin-top: 6.4rem;
+}
+.ftr-copy {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.3rem; letter-spacing: .05em; color: var(--muted);
+}
+.ftr-nav { display: flex; gap: 3.2rem; }
+.ftr-nav a {
+  font-family: NeueMontrealWeb, sans-serif;
+  font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); transition: color .3s;
+}
+.ftr-nav a:hover { color: var(--fg); }
+
+/* ── REVEAL ANIMATIONS ── */
+.r {
+  opacity: 0;
+  transform: translateY(2.4rem);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.r.on { opacity: 1; transform: none; }
+.r.d1 { transition-delay: .1s; }
+.r.d2 { transition-delay: .2s; }
+.r.d3 { transition-delay: .3s; }
+.r.d4 { transition-delay: .4s; }
+.r.d5 { transition-delay: .5s; }
+.r.d6 { transition-delay: .6s; }
+</style>
 </head>
-<!-- =============================================
-     PHẦN 2 BẮT ĐẦU TỪ ĐÂY: copy tiếp <body>...
-     ============================================= --><body>
+<body>
 
-<!-- ========== LOADER ========== -->
+<!-- LOADER -->
 <div id="loader">
-  <div class="ldr-brand">Hashgraph Venture Capital</div>
-  <div class="ldr-ring"></div>
-  <div class="ldr-bar-wrap"><div class="ldr-bar-fill" id="ldr-fill"></div></div>
-  <div class="ldr-pct" id="ldr-pct">0%</div>
+  <div class="loader-logo">HVC</div>
+  <div class="loader-bar"></div>
 </div>
 
-<!-- ========== WEBGL CANVAS ========== -->
-<canvas id="webgl"></canvas>
+<!-- CANVAS 3D BG -->
+<canvas id="bg-canvas"></canvas>
 
-<!-- ========== CURSOR ========== -->
-<div id="cursor"><div class="cursor-ring"></div></div>
+<div class="site-wrap">
 
-<!-- ========== NAV ========== -->
-<nav id="nav">
-  <a class="nav-brand" href="#sec-hero">Hashgraph Venture Capital</a>
-  <ul class="nav-links">
-    <li><a href="#sec-inv">Investors</a></li>
-    <li><a href="#sec-port">Portfolio</a></li>
-    <li><a href="#sec-team">Team</a></li>
-    <li><a href="#sec-ftr">Contact</a></li>
-  </ul>
-  <button class="nav-burger" id="burger" aria-label="Menu">&#9776;</button>
-</nav>
-<div id="mob-menu">
-  <a href="#sec-inv">Investors</a>
-  <a href="#sec-port">Portfolio</a>
-  <a href="#sec-team">Team</a>
-  <a href="#sec-ftr">Contact</a>
-</div>
-
-<main>
-
-<!-- ========== HERO ========== -->
-<section class="section" id="sec-hero">
-  <div class="container">
-    <div class="hero-label">Early Stage &middot; Web3 &middot; DeFi &middot; DLT</div>
-    <h1>We back founders building the
-      <span class="grad-word">decentralized</span> future
-    </h1>
-    <p class="hero-desc">Hashgraph Venture Capital partners with visionary teams
-      at the earliest stages of the decentralized ecosystem &mdash;
-      from infrastructure to consumer applications.</p>
-    <div class="btn-row">
-      <a href="#sec-port" class="btn btn-primary">View Portfolio</a>
-      <a href="#sec-team" class="btn btn-ghost">Meet the Team &nbsp;&rarr;</a>
+  <!-- NAV -->
+  <nav>
+    <a href="#sec-hero" class="nav-logo">Hashgraph VC</a>
+    <div class="nav-links">
+      <a href="#sec-thesis">Thesis</a>
+      <a href="#sec-inv">Investors</a>
+      <a href="#sec-port">Portfolio</a>
+      <a href="#sec-team">Team</a>
     </div>
-  </div>
-</section>
+    <a href="#sec-ftr" class="nav-cta">Contact</a>
+  </nav>
 
-<!-- ========== INVESTORS ========== -->
-<section class="section" id="sec-inv">
-  <div class="container">
-    <span class="overline">Backed By</span>
-    <h2 class="reveal">Our Investors</h2>
-    <p class="sec-sub reveal" style="transition-delay:.08s">Supported by world-class institutional investors and family offices committed to the long-term growth of the decentralized ecosystem.</p>
-    <div class="inv-grid">
-      <div class="inv-card reveal" style="transition-delay:.10s">Strategic<br>Capital</div>
-      <div class="inv-card reveal" style="transition-delay:.15s">DLT<br>Partners</div>
-      <div class="inv-card reveal" style="transition-delay:.20s">Node<br>Ventures</div>
-      <div class="inv-card reveal" style="transition-delay:.25s">Ledger<br>Fund</div>
-      <div class="inv-card reveal" style="transition-delay:.30s">Alpha<br>Web3</div>
-      <div class="inv-card reveal" style="transition-delay:.35s">Chain<br>Capital</div>
-      <div class="inv-card reveal" style="transition-delay:.40s">Distributed<br>Equity</div>
-      <div class="inv-card reveal" style="transition-delay:.45s">Hash<br>DAO</div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== PORTFOLIO ========== -->
-<section class="section" id="sec-port">
-  <div class="container">
-    <span class="overline">Investments</span>
-    <h2 class="reveal">Portfolio Companies</h2>
-    <p class="sec-sub reveal" style="transition-delay:.08s">Early-stage bets on teams redefining finance, infrastructure, and consumer experience for the decentralized era.</p>
-    <div class="port-grid" id="port-grid"></div>
-  </div>
-</section>
-
-<!-- ========== TEAM ========== -->
-<section class="section" id="sec-team">
-  <div class="container">
-    <span class="overline">People</span>
-    <h2 class="reveal">The Team</h2>
-    <p class="sec-sub reveal" style="transition-delay:.08s">Operators, engineers, and investors who have built, scaled, and backed the best companies in the decentralized ecosystem.</p>
-    <div class="team-grid" id="team-grid"></div>
-  </div>
-</section>
-
-<!-- ========== FOOTER ========== -->
-<section class="section" id="sec-ftr">
-  <div class="container">
-    <div class="footer-body">
-      <span class="overline">Get In Touch</span>
-      <h2 class="reveal">Let&rsquo;s Build<br>Together</h2>
-      <p class="reveal" style="transition-delay:.08s">We partner with exceptional founders at the very beginning &mdash; when the vision is clear but the path is still uncharted.</p>
-      <div class="btn-row reveal" style="transition-delay:.16s">
-        <a href="mailto:hello@hashgraphvc.com" class="btn btn-primary">hello@hashgraphvc.com</a>
+  <!-- HERO -->
+  <section id="sec-hero">
+    <div class="container">
+      <p class="hero-eyebrow r">Hashgraph Venture Capital</p>
+      <h1 class="hero-h1 r d1">Building the<br>Decentralized Future</h1>
+      <p class="hero-sub r d2">We invest in early-stage protocols and applications on Hedera and the broader Web3 ecosystem.</p>
+      <div class="hero-actions r d3">
+        <a href="#sec-port" class="btn-primary">View Portfolio</a>
+        <a href="#sec-ftr" class="btn-outline">Get in Touch</a>
       </div>
-      <div class="footer-bottom reveal" style="transition-delay:.24s">
-        <span>&copy; 2024 Hashgraph Venture Capital. All rights reserved.</span>
-        <div class="footer-links">
-          <a href="#">Privacy</a>
-          <a href="#">Terms</a>
+    </div>
+  </section>
+
+  <!-- THESIS -->
+  <section id="sec-thesis">
+    <div class="container">
+      <p class="section-label r">Our Thesis</p>
+      <div class="thesis-grid">
+        <div class="thesis-card r d1">
+          <p class="thesis-num">01</p>
+          <h3>Decentralized Infrastructure</h3>
+          <p>We back the foundational layers powering the next era of the internet — from consensus to data availability.</p>
+        </div>
+        <div class="thesis-card r d2">
+          <p class="thesis-num">02</p>
+          <h3>Real-World Applications</h3>
+          <p>Protocol value accrues through usage. We invest in teams building products with clear paths to mainstream adoption.</p>
+        </div>
+        <div class="thesis-card r d3">
+          <p class="thesis-num">03</p>
+          <h3>Long-Term Alignment</h3>
+          <p>We are patient capital. We partner with founders through cycles, providing hands-on support beyond the check.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-</main>
+  <!-- INVESTORS -->
+  <section id="sec-inv">
+    <div class="container">
+      <div class="inv-header">
+        <p class="section-label r">By the Numbers</p>
+        <h2 class="r d1">Backing the builders<br>of tomorrow</h2>
+        <p class="r d2">A focused fund investing across the Hedera ecosystem and beyond, from seed to Series A.</p>
+      </div>
+      <div class="inv-stats">
+        <div class="stat-card r d1"><div class="stat-value">$50M</div><div class="stat-label">Fund Size</div></div>
+        <div class="stat-card r d2"><div class="stat-value">20+</div><div class="stat-label">Portfolio Companies</div></div>
+        <div class="stat-card r d3"><div class="stat-value">15+</div><div class="stat-label">Countries</div></div>
+        <div class="stat-card r d4"><div class="stat-value">7</div><div class="stat-label">Team Members</div></div>
+      </div>
+    </div>
+  </section>
 
-<!-- ========== OVERLAY ========== -->
-<div id="overlay">
-  <div class="ov-back" id="ov-back"></div>
-  <div class="ov-panel">
-    <button class="ov-close" id="ov-close" aria-label="Close">&times;</button>
-    <div id="ov-body"></div>
-  </div>
-</div>
+  <!-- PORTFOLIO -->
+  <section id="sec-port">
+    <div class="container">
+      <div class="port-header">
+        <div>
+          <p class="section-label r">Portfolio</p>
+          <h2 class="r d1">Companies we back</h2>
+        </div>
+      </div>
+      <div class="port-grid">
+        <div class="port-card r d1" style="--card-color:#3b6fff">
+          <div class="port-name">Debyt</div>
+          <span class="port-tag">DeFi</span>
+          <p class="port-desc">Decentralized credit infrastructure enabling undercollateralized lending on Hedera.</p>
+          <a href="#" class="port-link">Learn more →</a>
+        </div>
+        <div class="port-card r d2" style="--card-color:#c026d3">
+          <div class="port-name">Rava</div>
+          <span class="port-tag">NFT</span>
+          <p class="port-desc">Next-generation NFT marketplace with royalty enforcement built at the protocol level.</p>
+          <a href="#" class="port-link">Learn more →</a>
+        </div>
+        <div class="port-card r d3" style="--card-color:#059669">
+          <div class="port-name">100s</div>
+          <span class="port-tag">Infrastructure</span>
+          <p class="port-desc">Scalable node infrastructure providing enterprise-grade access to distributed ledgers.</p>
+          <a href="#" class="port-link">Learn more →</a>
+        </div>
+        <div class="port-card r d4" style="--card-color:#ea580c">
+          <div class="port-name">Bloxtel</div>
+          <span class="port-tag">Telco</span>
+          <p class="port-desc">Tokenized telecom bandwidth marketplace disrupting the global connectivity market.</p>
+          <a href="#" class="port-link">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- ========== SCRIPT ========== -->
-<script type="module">
+  <!-- TEAM -->
+  <section id="sec-team">
+    <div class="container">
+      <div class="team-header">
+        <p class="section-label r">Team</p>
+        <h2 class="r d1">The people behind the fund</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card r d1"><div class="team-avatar">DC</div><div class="team-name">Dara Campbell</div><div class="team-role">Managing Partner</div></div>
+        <div class="team-card r d2"><div class="team-avatar">WP</div><div class="team-name">Will Patterson</div><div class="team-role">General Partner</div></div>
+        <div class="team-card r d3"><div class="team-avatar">AC</div><div class="team-name">Arjun Chirumamilla</div><div class="team-role">Partner</div></div>
+        <div class="team-card r d4"><div class="team-avatar">JS</div><div class="team-name">Jeff Sun</div><div class="team-role">Principal</div></div>
+        <div class="team-card r d5"><div class="team-avatar">TH</div><div class="team-name">Tracie Hutchins</div><div class="team-role">Principal</div></div>
+        <div class="team-card r d6"><div class="team-avatar">SD</div><div class="team-name">Stefan Deiss</div><div class="team-role">Venture Partner</div></div>
+        <div class="team-card r d1"><div class="team-avatar">KY</div><div class="team-name">Kamal Youssefi</div><div class="team-role">Venture Partner</div></div>
+      </div>
+    </div>
+  </section>
 
-import * as THREE from 'https://esm.sh/three@0.176.0';
-import { GLTFLoader }  from 'https://esm.sh/three@0.176.0/examples/jsm/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'https://esm.sh/three@0.176.0/examples/jsm/loaders/DRACOLoader.js';
+  <!-- FOOTER -->
+  <section id="sec-ftr">
+    <div class="container">
+      <div class="ftr-main">
+        <p class="section-label r">Contact</p>
+        <h2 class="ftr-cta r d1">Ready to build the decentralized future together?</h2>
+        <a href="mailto:hello@hashgraphvc.com" class="btn-primary r d2">Get in Touch</a>
+      </div>
+      <div class="ftr-bottom">
+        <p class="ftr-copy">© 2024 Hashgraph Venture Capital. All rights reserved.</p>
+        <nav class="ftr-nav">
+          <a href="#sec-thesis">Thesis</a>
+          <a href="#sec-inv">Investors</a>
+          <a href="#sec-port">Portfolio</a>
+          <a href="#sec-team">Team</a>
+        </nav>
+      </div>
+    </div>
+  </section>
 
-/* ========== DATA ========== */
-const PORTFOLIO = [
-  { id:'debyt',   name:'Debyt',   cat:'DeFi · Credit',         stage:'Seed',     year:'2023', color:'#3b6fff', init:'D',
-    desc:'Decentralized credit protocol enabling undercollateralized lending through on-chain reputation scoring.',
-    tags:['DeFi','Credit Protocol','Identity'],
-    full:'Debyt pioneers undercollateralized lending by analyzing wallet history, DeFi participation, and social graph data to assign dynamic on-chain credit scores — making capital accessible globally without traditional credit checks.',
-    url:'https://debyt.io' },
-  { id:'rava',    name:'Rava',    cat:'NFT · Marketplace',      stage:'Series A', year:'2022', color:'#c026d3', init:'R',
-    desc:'Next-generation NFT marketplace with built-in on-chain royalty enforcement and creator-first monetization.',
-    tags:['NFT','Creator Economy','Marketplace'],
-    full:'Rava reimagines the NFT marketplace with a creator-first approach. Royalties are enforced at the smart-contract level across chains, ensuring creators capture value from every secondary sale — forever.',
-    url:'https://rava.xyz' },
-  { id:'100s',    name:'100s',    cat:'Infrastructure · L2',    stage:'Seed',     year:'2023', color:'#059669', init:'1',
-    desc:'High-throughput Layer 2 solution engineered for enterprise adoption with sub-second finality and EVM compatibility.',
-    tags:['Layer 2','Infrastructure','Enterprise'],
-    full:'100s delivers 100,000+ TPS with sub-second finality and full EVM compatibility. Their sharding architecture lets enterprises deploy permissioned subnets that settle on the public chain, bridging private and public blockchains.',
-    url:'https://100s.io' },
-  { id:'bloxtel', name:'Bloxtel', cat:'Telecom · Web3',         stage:'Pre-Seed', year:'2024', color:'#ea580c', init:'B',
-    desc:'Decentralized telecom infrastructure bringing connectivity to emerging markets via blockchain-incentivized nodes.',
-    tags:['DePIN','Telecom','Emerging Markets'],
-    full:'Bloxtel builds a community-owned telecommunications network by incentivizing individuals to deploy coverage nodes with token rewards — targeting 3 billion people without reliable internet access.',
-    url:'https://bloxtel.com' },
-];
+</div><!-- /site-wrap --><script type="module">
+import * as THREE from 'three';
+import { GLTFLoader }       from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader }      from 'three/addons/loaders/DRACOLoader.js';
+import { EffectComposer }   from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass }       from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass }  from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass }       from 'three/addons/postprocessing/OutputPass.js';
 
-const TEAM = [
-  { id:'dara-campbell',      name:'Dara Campbell',      role:'Managing Partner', init:'DC',
-    bio:'15+ years in venture capital. Previously Partner at a16z Crypto, leading investments across Web3 infrastructure and consumer applications. Expert in early-stage founder development.' },
-  { id:'will-patterson',     name:'Will Patterson',      role:'General Partner',  init:'WP',
-    bio:'Former CTO of a top-10 blockchain protocol by market cap. Deep expertise in distributed systems, cryptography, and tokenomics design. Co-author of two Ethereum Improvement Proposals.' },
-  { id:'arjun-chirumamilla', name:'Arjun Chirumamilla', role:'Partner',           init:'AC',
-    bio:'Quantitative finance background with deep DeFi research experience. Led seed and Series A investments in 20+ blockchain companies. Former quant researcher at Two Sigma.' },
-  { id:'jeff-sun',           name:'Jeff Sun',            role:'Principal',         init:'JS',
-    bio:'Previously led BD at Binance Labs across APAC. Specialized in Asian market expansion for Web3 startups. Fluent in Mandarin and Japanese. Deep network across East Asian crypto ecosystems.' },
-  { id:'tracie-hutchins',    name:'Tracie Hutchins',    role:'Principal',         init:'TH',
-    bio:'Ex-Goldman Sachs digital assets division. Brings Wall Street rigor to early-stage investment. Led pioneering research on tokenized securities and on-chain fixed income instruments.' },
-  { id:'stefan-deiss',       name:'Stefan Deiss',       role:'Venture Partner',   init:'SD',
-    bio:'Serial entrepreneur with two successful blockchain exits totaling $340M. Active advisor to 15+ DeFi and NFT ecosystem projects across Europe and North America.' },
-  { id:'kamal-youssefi',     name:'Kamal Youssefi',     role:'Venture Partner',   init:'KY',
-    bio:'MENA region specialist who pioneered blockchain adoption in UAE\'s financial sector. Board member at HashDAO. Advisor to the Abu Dhabi Digital Authority on Web3 policy.' },
-];
-
-/* ========== THREE.JS RENDERER ========== */
-const canvas   = document.getElementById('webgl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setClearColor(0x000000, 1);
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.0;
-
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.set(0, 0, 5);
-
-const clock = new THREE.Clock();
-
-window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-});
-
-/* ========== STAR FIELD (base layer) ========== */
-const starScene = new THREE.Scene();
-(function() {
-  const geo = new THREE.BufferGeometry();
-  const N = 5000, pos = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) {
-    const r     = 150 + Math.random() * 220;
-    const theta = Math.random() * Math.PI * 2;
-    const phi   = Math.acos(2 * Math.random() - 1);
-    pos[i*3]   = r * Math.sin(phi) * Math.cos(theta);
-    pos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
-    pos[i*3+2] = r * Math.cos(phi);
-  }
-  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  starScene.add(new THREE.Points(geo, new THREE.PointsMaterial({
-    color: 0xffffff, size: 0.18,
-    transparent: true, opacity: 0.5, sizeAttenuation: true,
-  })));
-})();
-
-/* ========== FALLBACK GEOMETRY ========== */
-function makeFallback(id) {
-  const scene = new THREE.Scene();
-  const cfg = {
-    'sec-hero': { geo: new THREE.IcosahedronGeometry(1.8,5),        col: 0x6d28d9 },
-    'sec-inv':  { geo: new THREE.TorusKnotGeometry(1.2,0.4,200,20), col: 0x2563eb },
-    'sec-port': { geo: new THREE.OctahedronGeometry(1.8,3),         col: 0x7c3aed },
-    'sec-team': { geo: new THREE.SphereGeometry(1.8,48,48),         col: 0x4f46e5 },
-    'sec-ftr':  { geo: new THREE.DodecahedronGeometry(1.8,2),       col: 0x6366f1 },
-  };
-  const c = cfg[id] || cfg['sec-hero'];
-  const mat = new THREE.MeshStandardMaterial({ color:c.col, metalness:.85, roughness:.15 });
-  const mesh = new THREE.Mesh(c.geo, mat);
-  scene.add(mesh);
-  // Wireframe overlay
-  scene.add(new THREE.Mesh(c.geo,
-    new THREE.MeshBasicMaterial({ color:0xffffff, wireframe:true, transparent:true, opacity:.04 })
-  ));
-  // Lights
-  scene.add(new THREE.AmbientLight(0x1e1b4b, 2));
-  const p1 = new THREE.PointLight(0x8b5cf6, 8, 30);
-  p1.position.set(5,5,5); scene.add(p1);
-  const p2 = new THREE.PointLight(0x3b82f6, 4, 30);
-  p2.position.set(-5,-3,3); scene.add(p2);
-  return { scene, mesh, mixer: null };
-}
-
-/* ========== GLB LOADER ========== */
-// ← CDN = './' : same origin as GitHub Pages, zero CORS
-const GLB = {
-  'sec-hero': './intro_compressed%20%281%29.glb',
-  'sec-inv':  './investors_compressed.glb',
-  'sec-port': './portfolio.glb',
-  'sec-team': './portfolio.glb',
-  'sec-ftr':  './outro_compressed.glb',
+/* ──────────────────────────────────────────
+   CONFIG
+────────────────────────────────────────── */
+const CDN = './';
+const MODELS = {
+  hero: `${CDN}intro_compressed%20%281%29.glb`,
+  inv:  `${CDN}investors_compressed.glb`,
+  port: `${CDN}portfolio.glb`,
+  team: `${CDN}portfolio.glb`,
+  ftr:  `${CDN}outro_compressed.glb`,
+};
+const SEC_MAP = {
+  'sec-hero':   'hero',
+  'sec-thesis': 'hero',
+  'sec-inv':    'inv',
+  'sec-port':   'port',
+  'sec-team':   'team',
+  'sec-ftr':    'ftr',
 };
 
-function loadGLB(url, sectionId) {
-  return new Promise(resolve => {
-    const draco = new DRACOLoader();
-    draco.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
-    const loader = new GLTFLoader();
-    loader.setDRACOLoader(draco);
-    loader.load(url, gltf => {
-      const scene = new THREE.Scene();
-      scene.add(gltf.scene);
-      // Center + normalise scale
-      const box    = new THREE.Box3().setFromObject(gltf.scene);
-      const center = box.getCenter(new THREE.Vector3());
-      const size   = box.getSize(new THREE.Vector3());
-      gltf.scene.position.sub(center);
-      const maxD = Math.max(size.x, size.y, size.z);
-      if (maxD > 0) gltf.scene.scale.setScalar(3.5 / maxD);
-      // Animations
-      let mixer = null;
-      if (gltf.animations?.length) {
-        mixer = new THREE.AnimationMixer(gltf.scene);
-        gltf.animations.forEach(c => mixer.clipAction(c).play());
-      }
-      scene.add(new THREE.AmbientLight(0x334466, 1.5));
-      const p = new THREE.PointLight(0x8b5cf6, 3, 50);
-      p.position.set(5,5,5); scene.add(p);
-      resolve({ scene, mixer, mesh: null });
-    }, undefined, err => {
-      console.warn('[HVC] GLB failed:', url, err?.message || err);
-      resolve(makeFallback(sectionId));
-    });
+/* ──────────────────────────────────────────
+   RENDERER
+────────────────────────────────────────── */
+const canvas = document.getElementById('bg-canvas');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+
+/* ──────────────────────────────────────────
+   SCENE
+────────────────────────────────────────── */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#000209');
+scene.fog = new THREE.FogExp2('#000209', 0.045);
+
+const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+camera.position.set(0, 0, 6);
+
+/* ──────────────────────────────────────────
+   LIGHTS
+────────────────────────────────────────── */
+scene.add(new THREE.AmbientLight('#b7c6d4', 0.5));
+
+const sun = new THREE.DirectionalLight('#ffffff', 1.4);
+sun.position.set(5, 8, 5);
+scene.add(sun);
+
+const p1 = new THREE.PointLight('#9bb8e1', 5, 18);
+p1.position.set(-4, 3, 3);
+scene.add(p1);
+
+const p2 = new THREE.PointLight('#3b6fff', 3, 14);
+p2.position.set(4, -2, 2);
+scene.add(p2);
+
+/* ──────────────────────────────────────────
+   POST-PROCESSING (Bloom)
+────────────────────────────────────────── */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+
+const bloom = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  0.9,   // strength
+  0.4,   // radius
+  0.18   // threshold
+);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ──────────────────────────────────────────
+   STAR FIELD
+────────────────────────────────────────── */
+const starCount = 3000;
+const starPos   = new Float32Array(starCount * 3);
+for (let i = 0; i < starCount * 3; i++) starPos[i] = (Math.random() - 0.5) * 90;
+
+const starGeo = new THREE.BufferGeometry();
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({
+  color: '#9bb8e1', size: 0.065, transparent: true, opacity: 0.6
+}));
+scene.add(stars);
+
+/* ──────────────────────────────────────────
+   FALLBACK GEOMETRIES (nếu GLB fail)
+────────────────────────────────────────── */
+function makeFallback(key) {
+  const geoMap = {
+    hero: new THREE.IcosahedronGeometry(1.8, 2),
+    inv:  new THREE.TorusKnotGeometry(1.2, 0.4, 128, 16),
+    port: new THREE.OctahedronGeometry(1.8, 2),
+    team: new THREE.SphereGeometry(1.6, 32, 32),
+    ftr:  new THREE.DodecahedronGeometry(1.8, 0),
+  };
+  const mat = new THREE.MeshStandardMaterial({
+    color: '#0d1f3c', emissive: '#9bb8e1', emissiveIntensity: 0.3,
+    metalness: 0.85, roughness: 0.2,
+  });
+  const g = new THREE.Group();
+  g.add(new THREE.Mesh(geoMap[key] || geoMap.hero, mat));
+  return g;
+}
+
+/* ──────────────────────────────────────────
+   MODEL HELPERS
+────────────────────────────────────────── */
+function fitGroup(grp) {
+  const box    = new THREE.Box3().setFromObject(grp);
+  const center = box.getCenter(new THREE.Vector3());
+  const size   = box.getSize(new THREE.Vector3());
+  const scale  = 3.4 / Math.max(size.x, size.y, size.z);
+  grp.scale.setScalar(scale);
+  grp.position.sub(center.multiplyScalar(scale));
+}
+
+function addGlow(grp) {
+  grp.traverse(obj => {
+    if (!obj.isMesh) return;
+    const m = obj.material;
+    if (m && (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial)) {
+      m.emissive = m.emissive || new THREE.Color('#9bb8e1');
+      if (m.emissiveIntensity < 0.1) m.emissiveIntensity = 0.2;
+    }
   });
 }
 
-/* ========== SCENE STATE ========== */
-const scenes = {};
-let activeScene = starScene, activeMixer = null, activeMesh = null;
-let currentId = 'sec-hero';
+/* ──────────────────────────────────────────
+   MODEL CACHE + LOADER
+────────────────────────────────────────── */
+const cache = {};
 
-function switchScene(id) {
-  if (id === currentId || !scenes[id]) return;
-  currentId   = id;
-  activeScene = scenes[id].scene;
-  activeMixer = scenes[id].mixer;
-  activeMesh  = scenes[id].mesh;
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
+
+const gltfLoader = new GLTFLoader();
+gltfLoader.setDRACOLoader(dracoLoader);
+
+function loadModel(key) {
+  if (cache[key]) return Promise.resolve(cache[key]);
+
+  return new Promise(resolve => {
+    gltfLoader.load(
+      MODELS[key],
+      gltf => {
+        const grp = gltf.scene;
+        fitGroup(grp);
+        addGlow(grp);
+        grp.visible = false;
+        cache[key] = grp;
+        resolve(grp);
+      },
+      undefined,
+      err => {
+        console.warn(`[3D] GLB "${key}" failed — using fallback.`, err?.message || err);
+        const grp = makeFallback(key);
+        grp.visible = false;
+        cache[key] = grp;
+        resolve(grp);
+      }
+    );
+  });
 }
 
-/* ========== PRELOAD ALL ========== */
-const ldrFill = document.getElementById('ldr-fill');
-const ldrPct  = document.getElementById('ldr-pct');
-const ldrEl   = document.getElementById('loader');
+/* ──────────────────────────────────────────
+   ACTIVE MODEL SWITCHER
+────────────────────────────────────────── */
+let activeGroup = null;
+let activeKey   = null;
+let pendingKey  = null;
 
-function setProgress(p) {
-  ldrFill.style.width = (p * 100) + '%';
-  ldrPct.textContent  = Math.round(p * 100) + '%';
-}
-function hideLoader() {
-  setProgress(1);
-  setTimeout(() => ldrEl.classList.add('out'), 400);
-}
-setTimeout(hideLoader, 6000); // safety timeout
-
-(async function preload() {
-  const entries = Object.entries(GLB);
-  const dedup   = {}; // avoid double-loading portfolio.glb
-  let done = 0;
-  for (const [id, url] of entries) {
-    if (!dedup[url]) dedup[url] = loadGLB(url, id);
-    scenes[id] = await dedup[url];
-    done++;
-    setProgress(done / entries.length);
+function showGroup(key, grp) {
+  if (activeGroup && activeGroup !== grp) {
+    const old = activeGroup;
+    // fade out via opacity (MeshStandardMaterial supports it)
+    old.traverse(o => { if (o.isMesh && o.material) o.material.transparent = true; });
+    let op = 1;
+    const fadeOut = setInterval(() => {
+      op -= 0.08;
+      old.traverse(o => { if (o.isMesh && o.material) o.material.opacity = Math.max(0, op); });
+      if (op <= 0) { clearInterval(fadeOut); old.visible = false; scene.remove(old); }
+    }, 16);
   }
-  // Activate hero scene
-  activeScene = scenes['sec-hero'].scene;
-  activeMixer = scenes['sec-hero'].mixer;
-  activeMesh  = scenes['sec-hero'].mesh;
-  hideLoader();
-})();
+  if (!scene.children.includes(grp)) scene.add(grp);
+  grp.traverse(o => { if (o.isMesh && o.material) { o.material.transparent = false; o.material.opacity = 1; } });
+  grp.visible = true;
+  activeGroup = grp;
+  activeKey   = key;
+}
 
-/* ========== ANIMATION LOOP ========== */
-let elapsed = 0;
-(function animate() {
+/* ──────────────────────────────────────────
+   MOUSE PARALLAX
+────────────────────────────────────────── */
+const mouse = new THREE.Vector2();
+window.addEventListener('mousemove', e => {
+  mouse.x =  (e.clientX / window.innerWidth  - 0.5) * 2;
+  mouse.y = -(e.clientY / window.innerHeight - 0.5) * 2;
+});
+
+/* ──────────────────────────────────────────
+   ANIMATION LOOP
+────────────────────────────────────────── */
+const clock = new THREE.Clock();
+
+function animate() {
   requestAnimationFrame(animate);
-  const d = clock.getDelta();
-  elapsed += d;
-  if (activeMixer) activeMixer.update(d);
-  if (activeMesh)  {
-    activeMesh.rotation.y += 0.0035;
-    activeMesh.rotation.x  = Math.sin(elapsed * 0.22) * 0.1;
+  const t = clock.getElapsedTime();
+
+  // Stars slow rotation
+  stars.rotation.y = t * 0.010;
+  stars.rotation.x = t * 0.005;
+
+  // Active model: mouse parallax + float
+  if (activeGroup) {
+    activeGroup.rotation.y += (mouse.x * 0.35 - activeGroup.rotation.y) * 0.04;
+    activeGroup.rotation.x += (mouse.y * 0.20 - activeGroup.rotation.x) * 0.04;
+    activeGroup.position.y  = Math.sin(t * 0.5) * 0.14;
   }
-  camera.position.x = Math.sin(elapsed * 0.065) * 0.4;
-  camera.position.y = Math.cos(elapsed * 0.048) * 0.25;
-  camera.lookAt(0, 0, 0);
-  // Layer: stars first, content on top
-  renderer.autoClear = true;
-  renderer.render(starScene, camera);
-  if (activeScene !== starScene) {
-    renderer.autoClear = false;
-    renderer.render(activeScene, camera);
-  }
-})();
 
-/* ========== SECTION OBSERVER → scene switch ========== */
-new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) switchScene(e.target.id); });
-}, { threshold: 0.35 })
-.observe(...document.querySelectorAll('.section[id]'),
-  ...Array.from(document.querySelectorAll('.section[id]'))
-);
-// Correct single call:
-const secObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) switchScene(e.target.id); });
-}, { threshold: 0.35 });
-document.querySelectorAll('.section[id]').forEach(s => secObs.observe(s));
+  // Animate point lights
+  p1.position.x = Math.sin(t * 0.4) * 4;
+  p1.position.y = Math.cos(t * 0.3) * 3;
 
-/* ========== SCROLL REVEAL ========== */
-const revObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
-}, { threshold: 0.12 });
-function observeReveal() { document.querySelectorAll('.reveal:not(.in)').forEach(el => revObs.observe(el)); }
-observeReveal();
-
-/* ========== RENDER CARDS ========== */
-const portGrid = document.getElementById('port-grid');
-portGrid.innerHTML = PORTFOLIO.map((p,i) => `
-  <div class="port-card reveal" style="transition-delay:${i*90}ms"
-       role="button" tabindex="0" data-pid="${p.id}" aria-label="${p.name}">
-    <div class="port-icon" style="background:${p.color}">${p.init}</div>
-    <div class="port-name">${p.name}</div>
-    <div class="port-cat">${p.cat}</div>
-    <div class="port-desc">${p.desc}</div>
-    <div class="port-tags">${p.tags.map(t=>`<span class="port-tag">${t}</span>`).join('')}
-      <span class="port-tag">${p.stage}</span>
-      <span class="port-tag">${p.year}</span>
-    </div>
-  </div>
-`).join('');
-observeReveal();
-
-const teamGrid = document.getElementById('team-grid');
-teamGrid.innerHTML = TEAM.map((m,i) => `
-  <div class="team-card reveal" style="transition-delay:${i*70}ms"
-       role="button" tabindex="0" data-tid="${m.id}" aria-label="${m.name}">
-    <div class="team-avatar">${m.init}</div>
-    <div class="team-name">${m.name}</div>
-    <div class="team-role">${m.role}</div>
-  </div>
-`).join('');
-observeReveal();
-
-/* ========== OVERLAY ========== */
-const overlay = document.getElementById('overlay');
-const ovBody  = document.getElementById('ov-body');
-
-function openOv(html) {
-  ovBody.innerHTML = html;
-  overlay.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  composer.render();
 }
-function closeOv() {
-  overlay.classList.remove('open');
-  document.body.style.overflow = '';
+animate();
+
+/* ──────────────────────────────────────────
+   SECTION → MODEL (IntersectionObserver)
+────────────────────────────────────────── */
+const secObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const key = SEC_MAP[entry.target.id];
+    if (!key || key === activeKey) return;
+
+    pendingKey = key;
+
+    if (cache[key]) {
+      showGroup(key, cache[key]);
+      pendingKey = null;
+    } else {
+      loadModel(key).then(grp => {
+        if (pendingKey === key) { showGroup(key, grp); pendingKey = null; }
+      });
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('section[id]').forEach(sec => secObserver.observe(sec));
+
+/* ──────────────────────────────────────────
+   REVEAL ANIMATIONS (scroll-in)
+────────────────────────────────────────── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.r').forEach(el => revealObs.observe(el));
+
+/* ──────────────────────────────────────────
+   LENIS SMOOTH SCROLL
+────────────────────────────────────────── */
+if (window.Lenis) {
+  const lenis = new window.Lenis({
+    duration: 1.4,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
 }
 
-portGrid.addEventListener('click', e => {
-  const card = e.target.closest('[data-pid]'); if (!card) return;
-  const p = PORTFOLIO.find(x => x.id === card.dataset.pid); if (!p) return;
-  openOv(`
-    <div class="ov-icon" style="background:${p.color}">${p.init}</div>
-    <div class="ov-name">${p.name}</div>
-    <div class="ov-sub">${p.cat} &middot; ${p.stage} &middot; ${p.year}</div>
-    <div class="ov-tags">${p.tags.map(t=>`<span class="ov-tag">${t}</span>`).join('')}</div>
-    <p class="ov-text">${p.full}</p>
-    <a href="${p.url}" target="_blank" rel="noopener" class="ov-link">Visit ${p.name} &rarr;</a>
-  `);
+/* smooth anchor scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
 });
 
-teamGrid.addEventListener('click', e => {
-  const card = e.target.closest('[data-tid]'); if (!card) return;
-  const m = TEAM.find(x => x.id === card.dataset.tid); if (!m) return;
-  openOv(`
-    <div class="ov-avt">${m.init}</div>
-    <div class="ov-name">${m.name}</div>
-    <div class="ov-sub">${m.role}</div>
-    <p class="ov-text">${m.bio}</p>
-  `);
+/* ──────────────────────────────────────────
+   RESIZE
+────────────────────────────────────────── */
+window.addEventListener('resize', () => {
+  const w = window.innerWidth, h = window.innerHeight;
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+  composer.setSize(w, h);
+  bloom.resolution.set(w, h);
 });
 
-document.getElementById('ov-close').addEventListener('click', closeOv);
-document.getElementById('ov-back').addEventListener('click', closeOv);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOv(); });
+/* ──────────────────────────────────────────
+   INIT — load hero first, then lazy-load rest
+────────────────────────────────────────── */
+(async () => {
+  const hero = await loadModel('hero');
+  showGroup('hero', hero);
 
-// Keyboard for cards
-document.addEventListener('keydown', e => {
-  if ((e.key==='Enter'||e.key===' ') && e.target.closest('[role="button"]')) {
-    e.preventDefault(); e.target.closest('[role="button"]').click();
+  // Dismiss loader after 1s
+  setTimeout(() => {
+    const loader = document.getElementById('loader');
+    loader.classList.add('hide');
+    setTimeout(() => loader.remove(), 700);
+  }, 1000);
+
+  // If user scrolled to another section during hero load
+  if (pendingKey && pendingKey !== 'hero') {
+    const k = pendingKey;
+    const grp = await loadModel(k);
+    if (pendingKey === k) { showGroup(k, grp); pendingKey = null; }
   }
-});
 
-/* ========== CUSTOM CURSOR ========== */
-const curEl = document.getElementById('cursor');
-let cx=0,cy=0,sx=0,sy=0;
-document.addEventListener('mousemove', e => { cx=e.clientX; cy=e.clientY; });
-(function curLoop(){
-  sx += (cx-sx)*0.11; sy += (cy-sy)*0.11;
-  curEl.style.transform = `translate(${sx}px,${sy}px)`;
-  requestAnimationFrame(curLoop);
+  // Lazy-load remaining in background
+  ['inv', 'port', 'ftr'].forEach(k => loadModel(k));
 })();
-const hoverEls = 'a,button,[role="button"],.port-card,.team-card,.inv-card';
-document.querySelectorAll(hoverEls).forEach(el => {
-  el.addEventListener('mouseenter',()=>curEl.classList.add('hov'));
-  el.addEventListener('mouseleave',()=>curEl.classList.remove('hov'));
-});
-// Delegate for dynamically-added cards
-[portGrid, teamGrid].forEach(grid => {
-  grid.addEventListener('mouseenter',()=>curEl.classList.add('hov'),true);
-  grid.addEventListener('mouseleave',()=>curEl.classList.remove('hov'),true);
-});
-
-/* ========== NAV BURGER ========== */
-const burger  = document.getElementById('burger');
-const mobMenu = document.getElementById('mob-menu');
-burger.addEventListener('click', () => mobMenu.classList.toggle('open'));
-mobMenu.querySelectorAll('a').forEach(a =>
-  a.addEventListener('click', () => mobMenu.classList.remove('open'))
-);
-
 </script>
 </body>
 </html>
